@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rym-asistente-virtual.pages.dev/sitemap.xml
