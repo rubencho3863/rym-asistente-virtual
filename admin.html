@@ -68,7 +68,7 @@ function screen(which){["config","login","admin"].forEach(id=>$(id).classList.ad
 function connect(url,key){if(!window.supabase?.createClient)throw Error("No se pudo cargar Supabase. Revisá la conexión a internet.");db=window.supabase.createClient(url,key)}
 async function checkAdmin(u){const r=await db.from("admin_users").select("user_id").eq("user_id",u.id).maybeSingle();if(r.error)throw r.error;if(!r.data)throw Error("Este usuario no está autorizado como administrador de R y M.");user=u}
 async function boot(){
- const url=localStorage.getItem(URL_KEY),key=localStorage.getItem(PUB_KEY);if(!url||!key){screen("config");return}
+ const url="https://bocsuaqcincmhpdyozgf.supabase.co",key="sb_publishable_k7B2wM-g01jjG5HgOZFgbw_xm5vLy8_";
  try{connect(url,key);const r=await db.auth.getSession();if(r.error)throw r.error;if(r.data.session){await checkAdmin(r.data.session.user);await enterAdmin()}else screen("login")}
  catch(e){screen("config");msg($("configMsg"),e.message,"error")}
 }
